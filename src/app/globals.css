@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-heat-0: var(--heat-0);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fat: var(--fat);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Pulse ma jeden motyw: ciemny, w palecie GitHuba. */
+:root {
+  color-scheme: dark;
+  --background: #0d1117;
+  --foreground: #e6edf3;
+  --card: #161b22;
+  --card-foreground: #e6edf3;
+  --popover: #161b22;
+  --popover-foreground: #e6edf3;
+  --primary: #238636;
+  --primary-foreground: #ffffff;
+  --secondary: #21262d;
+  --secondary-foreground: #e6edf3;
+  --muted: #21262d;
+  --muted-foreground: #9198a1;
+  --accent: #21262d;
+  --accent-foreground: #e6edf3;
+  --destructive: #f85149;
+  /* Tekst na czerwonym tle; --destructive ma tam za mały kontrast. */
+  --destructive-strong: #ff8d84;
+  --border: #30363d;
+  /* Jaśniejsze niż --border: obramowanie pola musi mieć kontrast 3:1. */
+  --input: #656c76;
+  --ring: #2f81f7;
+  --chart-1: #39d353;
+  --chart-2: #58a6ff;
+  --chart-3: #d29922;
+  --chart-4: #f778ba;
+  --chart-5: #a371f7;
+  --radius: 0.5rem;
+  --sidebar: #010409;
+  --sidebar-foreground: #e6edf3;
+  --sidebar-primary: #238636;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #161b22;
+  --sidebar-accent-foreground: #e6edf3;
+  --sidebar-border: #30363d;
+  --sidebar-ring: #2f81f7;
+  --heat-0: #161b22;
+  --heat-1: #0e4429;
+  --heat-2: #006d32;
+  --heat-3: #26a641;
+  --heat-4: #39d353;
+  --protein: #58a6ff;
+  --carbs: #d29922;
+  --fat: #f778ba;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    /* Element z fokusem nie chowa się pod przyklejonym nagłówkiem i dolnymi paskami. */
+    scroll-padding-block: 4.5rem calc(var(--bottom-cover) + 1rem);
+  }
+}
+@layer utilities {
+  .no-spinner::-webkit-inner-spin-button,
+  .no-spinner::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .no-spinner {
+    appearance: textfield;
+  }
+}
+
+/* Dymek TanStack Charts (klasa podawana w `tooltip.className`). */
+.pulse-chart-tooltip {
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  background: #1c2128 !important;
+  color: var(--foreground) !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  white-space: pre-line;
+  box-shadow: 0 8px 24px rgb(1 4 9 / 60%) !important;
+}
+
+/* Wysokość dolnej nawigacji; paski przyklejone nad nią liczą od tej wartości. */
+:root {
+  --bottom-nav: calc(4rem + env(safe-area-inset-bottom));
+  /* Ile ekranu u dołu zajmują paski i pływający przycisk; odsuwa powiadomienia i element z fokusem. */
+  --bottom-cover: calc(var(--bottom-nav) + var(--workout-bar, 0px));
+}
+@media (width < 64rem) {
+  :root:has([data-floating-action]) {
+    --bottom-cover: calc(var(--bottom-nav) + 4rem);
+  }
+}
+@media (width >= 48rem) {
+  :root {
+    --bottom-nav: 0px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
